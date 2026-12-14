@@ -1,0 +1,6 @@
+{
+  "name": "amarbot",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "bedrock-protocol": "^4.12.0" }
+}
