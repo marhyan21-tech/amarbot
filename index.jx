@@ -1,0 +1,19 @@
+const { createClient } = require('bedrock-protocol');
+
+function startBot() {
+  const bot = createClient({
+    host: 'amargamer.aternos.me',
+    port: 19132,
+    username: 'AmarBot',
+    offline: true
+  });
+  bot.on('spawn', () => {
+    console.log('Bot دخل!');
+    setInterval(() => {
+      try { bot.queue('text', { message: 'my bot is god' }); } catch(e){}
+    }, 60000);
+  });
+  bot.on('close', () => setTimeout(startBot, 5000));
+  bot.on('error', () => {});
+}
+startBot();
